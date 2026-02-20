@@ -24,9 +24,10 @@
 All settings managed via `.env` file:
 - `HOST` - Server bind address (default: 0.0.0.0)
 - `PORT` - Server port (default: 3000)
-- `ASR_API_URL` - vLLM API URL (default: http://localhost:9801)
+- `ASR_API_URL` - vLLM API URL (required)
+- `ASR_API_KEY` - API key for authentication (required)
 - `ASR_MODEL` - Model name (default: qwen3-asr-1.7b)
-- `MAX_FILE_SIZE` - Max upload size in bytes (default: 104857600 = 100MB)
+- `MAX_FILE_SIZE` - Max upload size in bytes (default: 209715200 = 200MB)
 
 ## Functionality Specification
 

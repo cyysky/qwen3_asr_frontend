@@ -14,6 +14,7 @@ const app = express();
 const HOST = process.env.HOST || '0.0.0.0';
 const PORT = process.env.PORT || 3000;
 const ASR_API_URL = process.env.ASR_API_URL || 'http://localhost:9801';
+const ASR_API_KEY = process.env.ASR_API_KEY || '';
 const ASR_MODEL = process.env.ASR_MODEL || 'qwen3-asr-1.7b';
 const MAX_FILE_SIZE = parseInt(process.env.MAX_FILE_SIZE) || 104857600;
 
@@ -162,11 +163,17 @@ app.post('/api/transcribe', upload.single('file'), async (req, res) => {
         filename: 'audio.wav',
         contentType: 'audio/wav'
       });
+      formData.append('model', ASR_MODEL);
+
+      const headers = {
+        ...formData.getHeaders(),
+        ...(ASR_API_KEY && { 'Authorization': `Bearer ${ASR_API_KEY}` })
+      };
 
       const apiResponse = await axios.post(
-        `${ASR_API_URL}/v1/audio/transcriptions?model=${ASR_MODEL}`,
+        `${ASR_API_URL}/v1/audio/transcriptions`,
         formData,
-        { headers: formData.getHeaders() }
+        { headers }
       );
 
       const result = apiResponse.data;

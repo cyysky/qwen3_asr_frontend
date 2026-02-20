@@ -42,6 +42,7 @@ const response = await axios.post(
 2. Pass model as query parameter, not in form data
 3. Include filename and contentType in the FormData append options
 4. Use `formData.getHeaders()` to get correct Content-Type header
+5. Add Authorization header with Bearer token if API key is configured
 
 ## Large File Handling
 
